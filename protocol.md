@@ -1,0 +1,15 @@
+# Second Look Studio | Locked assessment v1
+
+17 December 2026. Recorded after development comparisons and before using the reserved labels. The historical data measure lack of recorded adoption after 100 days. They cannot establish donor interest, financial need, welfare urgency or treatment effects.
+
+## Fixed inputs and model
+
+- The [original data](https://www.kaggle.com/competitions/petfinder-ai-fur-good/data) adoption training CSV has SHA-256 589f0edc5cac690b64e123528025f7a5a571ffa096f620260187917b1c7c6e2b. Use the original split from [the split code](studio.ipynb). Take the first 12 hex digits of SHA-256 of second-look-v1 followed by a colon and the exact RescuerID. Remainder zero modulo five selects 2,948 listings from unseen rescuer accounts. The other 12,045 listings form development. Never use the unlabeled Kaggle test data.
+- Freeze intake-dev-1 from the Studio export, SHA-256 of rank.json c6e2c00eb8a614c90492f2cdbfd01e0ad27cdfd9bd51b605e8b6b0f09de35854. Fixed order is Type, Age, MaturitySize, Quantity, FurLength, Gender equals 2 and Gender equals 3. Seven numeric columns from six fields. The histogram gradient booster has 100 iterations, learning rate 0.055, nine leaves, 50 minimum samples per leaf, L2 of 5, seed 1108, no early stopping. No extra tuning, exclusion, balancing, threshold adjustment or training on final data. Check export parity before scoring. Use the browser's portable logit for the locked ranking.
+- Primary evaluation is the whole reserved batch. Target AdoptionSpeed equal to 4. Give the top 10% rounded up (295 reviews) to staff. Fractionally split the final ties uniformly, which gives expected counts. Compare uniform random expectation, oldest first, and the original four-field logistic regression fitted on development with the same bins, interactions and L2 penalty 5. Retain all listings. No account cap, floor, quota or eligibility exclusions. Historical replay is separate from the app's illustrative percentile bands.
+
+## Endpoints and interpretation
+
+Primary endpoint is precision at 295 reviews. Primary comparisons are percentage point gains versus random and oldest first. The pilot comparison tests whether the extra complexity is useful. Resample whole reserved accounts with replacement 2,000 times, seed 4117. Recompute batch sizes, slots and ties for each paired draw. Report 2.5th and 97.5th percentiles conditional on the fitted models. A lower limit at or below zero indicates inconclusive improvement. Retain unfavorable results. Describe recall, errors, discrimination, Brier loss and calibration and show access by species, age up to six months versus older, and single versus group. Keep direct human referrals open. Prospectively log initial values, timestamps, review decisions, overrides, settled contributions, refunds and distinct sponsor disbursements subject to consent.
+
+Once outcomes are used, this split is spent for model selection. Reproduction checks may re-run this protocol. Any revised model requires independent new validation. No prediction determines access to aid.
